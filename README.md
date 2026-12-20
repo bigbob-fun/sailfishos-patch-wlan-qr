@@ -51,6 +51,8 @@ The [`test`](test) folder holds a code of the made-up network `Demo-WiFi` (passw
 
 <img src="test/demo-wifi-qr-styled.png" alt="Test QR code of the made-up network Demo-WiFi" width="300">
 
+Discussion and feedback: [forum.sailfishos.org/t/38070](https://forum.sailfishos.org/t/38070).
+
 ## Install
 
 1. Install [Patchmanager](https://openrepos.net/content/patchmanager/patchmanager) 3.x.
