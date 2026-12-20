@@ -6,9 +6,9 @@ Add a Wi-Fi network by scanning its QR code, and share a saved network with a QR
 
 Tested only on the **Jolla Phone (2026)** with **Sailfish OS 5.2.0.23**.
 
-![Stock "Add network" page filled from a QR code, and the sharing page of a saved network](screenshots/overview.png)
+![The four screens in order: WLAN menu, Add network filled, saved network menu, sharing page](screenshots/overview.png)
 
-Left: the stock "Add network" page, filled from a QR code. Right: "Share with a QR code" for a saved network. The network "Demo-WiFi" and its password are made up.
+From left to right, in the order you meet them: 1. Settings → WLAN with its pull-down menu open, the two added entries between the stock ones; 2. the stock "Add network" page, filled from a QR code; 3. the page of the saved network with its pull-down menu open, **Share with a QR code** above the stock **Edit**; 4. the sharing page. The network "Demo-WiFi", its password, the other network names and the hardware address are made up.
 
 ## What it adds
 
