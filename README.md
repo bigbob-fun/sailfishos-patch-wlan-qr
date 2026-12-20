@@ -23,10 +23,12 @@ From left to right, in the order you meet them: 1. Settings → WLAN with its pu
 1. Settings → WLAN, pull down:
    - **Add a network from a QR code**: point the camera at the code (router sticker, another phone, poster). A torch button is in the corner of the viewfinder.
    - **Add a network from an image**: the gallery opens directly, without the camera; pick the image or screenshot of the code. Going back without picking returns to the WLAN page.
-3. The stock "Add network" page opens, filled: name, security, password, hidden network.
-4. Check it and tap **Save**, as for a network typed by hand.
+2. The stock "Add network" page opens, filled: name, security, password, hidden network.
+3. Check it and tap **Save**, as for a network typed by hand.
 
 Nothing is saved before you tap **Save**. A QR code that is not a Wi-Fi network (a web link…) is shown as text and ignored.
+
+<img src="screenshots/image-messages.png" alt="Messages when the image holds no QR code, or a QR code that is not a Wi-Fi network" width="600">
 
 The standard `WIFI:` format is supported, the one written by Android, many routers and QR code generators:
 
