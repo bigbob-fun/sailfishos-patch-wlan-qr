@@ -1,0 +1,11 @@
+{
+  "name": "bigbob.fun-wlan-qr",
+  "display_name": "WLAN: add or share a network with a QR code (bigbob.fun)",
+  "description": "Settings > WLAN: \"Add a network from a QR code\" (camera) and \"Add a network from an image\" (gallery, screenshot) fill the stock \"Add network\" page from the standard WIFI:T:...;S:...;P:...;; code (WPA/WPA2/WPA3/WEP/open, hidden network, 802.1X PEAP/TTLS/TLS). Saved network page: \"Share with a QR code\" (not for 802.1X networks). Requires the package qml-bigbob-fun-wlanqr >= 1.0.5.",
+  "category": "settings",
+  "author": "bigbob",
+  "version": "1.1.0",
+  "compatible": [
+    "5.2.0.23"
+  ]
+}

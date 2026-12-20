@@ -1,0 +1,5 @@
+module bigbob.fun.wlanqr
+plugin bigbobfunwlanqr
+WifiQrScanPage 1.0 WifiQrScanPage.qml
+WifiQrSharePage 1.0 WifiQrSharePage.qml
+WifiQr 1.0 WifiQr.js

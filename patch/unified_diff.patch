@@ -1,0 +1,141 @@
+--- a/usr/share/jolla-settings/pages/wlan/AddNetworkDialog.qml
++++ b/usr/share/jolla-settings/pages/wlan/AddNetworkDialog.qml
+@@ -3,10 +3,38 @@
+ import Sailfish.Pickers 1.0
+ import Sailfish.Settings.Networking 1.0
+ import Connman 0.2
++import bigbob.fun.wlanqr 1.0
+ 
+ Dialog {
+     id: root
+ 
++    // bigbob.fun-wlan-qr: open the QR scanner as soon as the dialog is shown.
++    property bool autoScan
++    property bool autoScanImage   // with autoScan: image from the gallery instead of the camera
++    property bool _autoOpened
++
++    function openQrScanner(fromImage) {
++        var fromWlanPage = root._autoOpened   // only the first, automatic opening
++        root._autoOpened = false
++        var scanPage = pageStack.push(qrScanPage, { imageOnly: fromImage })
++        scanPage.wifiFound.connect(function(info) {
++            WifiQr.apply(root.network, info)
++            pageStack.pop(root)
++        })
++        scanPage.cancelled.connect(function() {
++            // Opened from the WLAN page and no image chosen: back to the WLAN page.
++            if (fromWlanPage && pageStack.previousPage(root))
++                pageStack.pop(pageStack.previousPage(root))
++            else
++                pageStack.pop(root)
++        })
++    }
++
++    Component {
++        id: qrScanPage
++        WifiQrScanPage {}
++    }
++
+     readonly property var _focusItems: [
+         ssidField,
+         caCertChooser.domainField,
+@@ -54,6 +82,13 @@
+     onStatusChanged: if (status == PageStatus.Active) {
+         caCertChooser.cancel()
+         clientCertChooser.cancel()
++        if (autoScan) {
++            autoScan = false
++            _autoOpened = true
++            openQrScanner(autoScanImage)
++        } else {
++            _autoOpened = false
++        }
+     }
+ 
+     NetworkManager {
+@@ -87,6 +122,17 @@
+         anchors.fill: parent
+         contentHeight: column.height + Theme.paddingLarge
+ 
++        PullDownMenu {
++            MenuItem {
++                text: WifiQr.tr("Lire le code QR d'une image", "Read a QR code from an image")
++                onClicked: root.openQrScanner(true)
++            }
++            MenuItem {
++                text: WifiQr.tr("Scanner un code QR", "Scan a QR code")
++                onClicked: root.openQrScanner(false)
++            }
++        }
++
+         Column {
+             id: column
+ 
+--- a/usr/share/jolla-settings/pages/wlan/mainpage.qml
++++ b/usr/share/jolla-settings/pages/wlan/mainpage.qml
+@@ -77,6 +77,33 @@
+                 onClicked: pageStack.animatorPush(Qt.resolvedUrl("../advanced-networking/mainpage.qml"))
+             }
+             MenuItem {
++                // bigbob.fun-wlan-qr
++                text: Qt.locale().name.indexOf("fr") === 0 ? "Ajouter un réseau par code QR"
++                                                          : "Add a network from a QR code"
++                enabled: wifiTechnology.powered
++                onClicked: {
++                    var qrDialog = pageStack.push(Qt.resolvedUrl("AddNetworkDialog.qml"), { autoScan: true })
++                    qrDialog.accepted.connect(function() {
++                        networkSetupLoader.active = true
++                        networkSetupLoader.item.setup(qrDialog.path)
++                    })
++                }
++            }
++            MenuItem {
++                // bigbob.fun-wlan-qr: straight to the gallery, without the camera
++                text: Qt.locale().name.indexOf("fr") === 0 ? "Ajouter un réseau depuis une image"
++                                                          : "Add a network from an image"
++                enabled: wifiTechnology.powered
++                onClicked: {
++                    var imgDialog = pageStack.push(Qt.resolvedUrl("AddNetworkDialog.qml"),
++                                                   { autoScan: true, autoScanImage: true })
++                    imgDialog.accepted.connect(function() {
++                        networkSetupLoader.active = true
++                        networkSetupLoader.item.setup(imgDialog.path)
++                    })
++                }
++            }
++            MenuItem {
+                 id: connectMenuItem
+ 
+                 //% "Connect to internet"
+--- a/usr/share/jolla-settings/pages/wlan/NetworkDetailsPage.qml
++++ b/usr/share/jolla-settings/pages/wlan/NetworkDetailsPage.qml
+@@ -2,10 +2,16 @@
+ import Sailfish.Silica 1.0
+ import Connman 0.2
+ import Sailfish.Settings.Networking 1.0
++import bigbob.fun.wlanqr 1.0
+ 
+ Page {
+     id: detailsPage
+ 
++    Component {
++        id: qrSharePage
++        WifiQrSharePage {}
++    }
++
+     property QtObject network
+ 
+     // When the network is connected show the set mDNS, otherwise show the
+@@ -21,6 +27,12 @@
+ 
+         PullDownMenu {
+             MenuItem {
++                // bigbob.fun-wlan-qr
++                text: WifiQr.tr("Partager par code QR", "Share with a QR code")
++                visible: WifiQr.canShare(network)
++                onClicked: pageStack.animatorPush(qrSharePage, { network: network })
++            }
++            MenuItem {
+                 //% "Edit"
+                 text: qsTrId("settings_network-me-edit")
+                 onClicked: pageStack.animatorPush("AdvancedSettingsPage.qml", {"network": network})
